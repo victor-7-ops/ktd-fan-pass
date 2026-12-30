@@ -60,8 +60,12 @@ forge coverage --report summary
 
 ```shell
 cp .env.example .env   # fill in RPC URL, throwaway deployer key, Basescan API key
-forge script script/Deploy.s.sol --rpc-url $BASE_SEPOLIA_RPC_URL --broadcast --verify
+forge create src/KtdFanPass.sol:KtdFanPass --rpc-url $BASE_SEPOLIA_RPC_URL --broadcast --verify
 ```
+
+**TODO:** a dedicated `script/Deploy.s.sol` Foundry deploy script is not written yet — the
+command above uses `forge create` directly against the contract as a stand-in until that script
+exists.
 
 ## Security notes
 
